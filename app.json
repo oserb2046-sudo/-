@@ -72,7 +72,10 @@
     ],
     "extra": {
       "supportsRTL": true,
-      "forcesRTL": true
+      "forcesRTL": true,
+      "eas": {
+        "projectId": "97d6ffc6-2882-4868-b179-36876a46ff44"
+      }
     }
   }
 }
