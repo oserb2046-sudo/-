@@ -1,0 +1,14 @@
+# בניית APK לאנדרואיד בשרתי Expo, בכל שמירה לענף הזה (או בהפעלה ידנית מ־expo.dev)
+name: Android APK
+
+on:
+  push:
+    branches: ['claude/luach-zmanim-app']
+
+jobs:
+  build_android:
+    name: Build Android APK
+    type: build
+    params:
+      platform: android
+      profile: preview
