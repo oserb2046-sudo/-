@@ -15,5 +15,6 @@ EXPO_OFFLINE=1 CI=1 npx expo export -p web --output-dir web-dist
 sed -i 's|<html lang="en">|<html lang="he" dir="rtl" translate="no">|' web-dist/index.html
 sed -i 's|<meta charset="utf-8" />|<meta charset="utf-8" /><meta name="google" content="notranslate" />|' web-dist/index.html
 grep -q 'dir="rtl"' web-dist/index.html
+python3 scripts/make-web-manifest.py web-dist /-/
 cp web-dist/index.html web-dist/404.html   # כתובות פנימיות (‎/-/week וכו') נטענות גם ברענון
 touch web-dist/.nojekyll
