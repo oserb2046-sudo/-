@@ -11,5 +11,9 @@ c.expo.experiments={...(c.expo.experiments||{}),baseUrl:'/-'};
 fs.writeFileSync('app.json',JSON.stringify(c,null,2)+'\n');"
 rm -rf web-dist
 EXPO_OFFLINE=1 CI=1 npx expo export -p web --output-dir web-dist
+# עברית ומימין לשמאל כבר ב־HTML, עוד לפני שהקוד נטען (גם בדפדפנים שבהם הקוד רץ מאוחר)
+sed -i 's|<html lang="en">|<html lang="he" dir="rtl" translate="no">|' web-dist/index.html
+sed -i 's|<meta charset="utf-8" />|<meta charset="utf-8" /><meta name="google" content="notranslate" />|' web-dist/index.html
+grep -q 'dir="rtl"' web-dist/index.html
 cp web-dist/index.html web-dist/404.html   # כתובות פנימיות (‎/-/week וכו') נטענות גם ברענון
 touch web-dist/.nojekyll
