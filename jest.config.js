@@ -6,6 +6,7 @@ module.exports = {
   globalSetup: '<rootDir>/src/tests/globalSetup.js',
   // @hebcal/core מגדירה רק תנאי 'import'; Jest מחפש 'require'
   moduleNameMapper: {
+    '^temporal-polyfill/global$': '<rootDir>/src/polyfills/temporal-global.js',
     '^@hebcal/core$': '<rootDir>/node_modules/@hebcal/core/dist/esm/index.js',
   },
   transformIgnorePatterns: [

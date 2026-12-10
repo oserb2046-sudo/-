@@ -34,3 +34,11 @@ describe('ברירות מחדל (החלטות המשתמש, 6.12.2026)', () => {
     }
   });
 });
+
+describe('Temporal בלי החלפת Intl (תיקון קריסה באנדרואיד)', () => {
+  it('hebcal נטענה, Temporal מוגדר, ו־Intl.DateTimeFormat נשאר המקורי', () => {
+    require('@hebcal/core');
+    expect(typeof (globalThis as any).Temporal?.PlainDate).toBe('function');
+    expect(Intl.DateTimeFormat.toString()).toContain('[native code]');
+  });
+});
